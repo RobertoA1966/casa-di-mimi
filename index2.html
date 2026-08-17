@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Casa di Mimì - Pensione per Cani</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --accent-hover: #e68a00;
+            --text-dark: #2c3e50;
+            --bg-light: #f9f9f9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-dark); 
+            background-color: var(--bg-light); 
+        }
+
+        /* HEADER & NAVIGAZIONE RESPONSIVE */
+        header { 
+            background: #fff; 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        
+        nav { display: flex; align-items: center; gap: 1.2rem; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: color 0.3s; }
+        nav a:hover { color: var(--primary); }
+        .btn-nav { 
+            background: var(--accent); 
+            color: #fff !important; 
+            padding: 0.5rem 1.2rem; 
+            border-radius: 20px; 
+            transition: background 0.3s;
+        }
+        .btn-nav:hover { background: var(--accent-hover); }
+
+        /* SEZIONE COPERTINA (HERO) - Foto 5 */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+            padding: 2rem 1rem;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('foto5.jpg') center/cover no-repeat;
+            z-index: 1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+        }
+        .hero h1 { 
+            font-size: clamp(2rem, 5vw, 3.5rem); 
+            margin-bottom: 1rem; 
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7); 
+            line-height: 1.2;
+        }
+        .hero p { 
+            font-size: clamp(1rem, 2.5vw, 1.4rem); 
+            margin-bottom: 2rem; 
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7); 
+        }
+
+        .btn-action {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-action:hover { background: var(--accent-hover); }
+
+        /* SEZIONE LA CASCINA - Galleria & Testi (Foto 2 e Foto 3) */
+        .cascina-section {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+        .cascina-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .cascina-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .cascina-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cascina-text h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .cascina-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .cascina-features li {
+            position: relative;
+            padding-left: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+        .cascina-features li::before {
+            content: "🌿";
+            position: absolute;
+            left: 0;
+        }
+
+        /* BANNER DI SFONDO - Foto 3 */
+        .section-banner-bg3 {
+            position: relative;
+            padding: clamp(4rem, 10vw, 7rem) 1.5rem;
+            color: #fff;
+            background: url('foto3.jpg') center/cover no-repeat;
+            background-attachment: scroll;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .section-banner-bg3 { background-attachment: fixed; }
+        }
+        .banner-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(27, 94, 32, 0.75);
+            z-index: 1;
+        }
+        .banner-content-relative {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .banner-content-relative h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* CARDS ARGOMENTI - Foto 1, 4, 6 */
+        .content-section { max-width: 1100px; margin: 4rem auto; padding: 0 1.5rem; }
+        .section-title { 
+            text-align: center; 
+            font-size: clamp(1.8rem, 4vw, 2.5rem); 
+            color: var(--primary-dark); 
+            margin-bottom: 2.5rem; 
+        }
+        .cards-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem; 
+        }
+        .card { 
+            background: #fff; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+            display: flex;
+            flex-direction: column;
+        }
+        .card-img { 
+            height: 220px; 
+            background-size: cover; 
+            background-position: center; 
+        }
+        .card-body { padding: 1.5rem; flex-grow: 1; }
+        .card-body h3 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1.4rem; }
+
+        /* SEZIONE LE REGOLE DI MIMÌ */
+        .rules-section {
+            background: #eef7ed;
+            padding: 4rem 1.5rem;
+            border-radius: 16px;
+            max-width: 1100px;
+            margin: 4rem auto;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .rule-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .rule-card h4 { color: var(--primary-dark); margin-bottom: 0.5rem; }
+
+        /* FORM DI PRENOTAZIONE */
+        .booking-container {
+            position: relative;
+            padding: clamp(3rem, 8vw, 6rem) 1rem;
+            background: url('foto5.jpg') center/cover no-repeat;
+        }
+        .booking-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .booking-form {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: clamp(1.5rem, 5vw, 3rem);
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+        .booking-form h2 { 
+            color: var(--primary-dark); 
+            text-align: center; 
+            margin-bottom: 0.5rem; 
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+        }
+        .booking-form p { text-align: center; margin-bottom: 1.5rem; color: #666; font-size: 0.95rem; }
+        
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; 
+            padding: 0.8rem; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .btn-submit { background: var(--primary); width: 100%; padding: 0.9rem; }
+        .btn-submit:hover { background: var(--primary-dark); }
+
+        footer { background: #1a1a1a; color: #fff; text-align: center; padding: 2rem 1rem; font-size: 0.9rem; }
+
+        /* OPTIMIZATION MOBILE */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 0.8rem; padding: 1rem; }
+            nav { width: 100%; justify-content: center; gap: 0.8rem; font-size: 0.85rem; flex-wrap: wrap; }
+            .cascina-gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">🐾 La Casa di Mimì</a>
+        <nav>
+            <a href="#cascina">La Cascina</a>
+            <a href="#servizi">Servizi</a>
+            <a href="#regole">Le Regole</a>
+            <a href="#prenota" class="btn-nav">Prenota</a>
+        </nav>
+    </header>
+
+    <!-- COPERTINA CON FOTO 5 -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Benvenuti a Casa di Mimì</h1>
+            <p>Non la solita pensione, ma un'oasi verde dove le vacanze le fanno anche i tuoi amici a quattro zampe!</p>
+            <a href="#prenota" class="btn-action">Vieni a Trovarci</a>
+        </div>
+    </section>
+
+    <!-- SEZIONE LA CASCINA (FOTO 2 E FOTO 3) -->
+    <section class="cascina-section" id="cascina">
+        <h2 class="section-title">La Cascina</h2>
+        <div class="cascina-grid">
+            <div class="cascina-text">
+                <h3>Un'oasi verde a misura di cane</h3>
+                <p>La Casa di Mimì offre una struttura ideale per garantire il massimo del relax, della sicurezza e del benessere dei tuoi compagni a quattro zampe.</p>
+                <ul class="cascina-features">
+                    <li>Oltre 1.000 mq di ampi spazi verdi</li>
+                    <li>Ampi spazi liberi per correre e giocare in totale sicurezza</li>
+                    <li>Stalli in cemento protetti, caldi in inverno e freschi in estate</li>
+                </ul>
+            </div>
+            <div class="cascina-gallery">
+                <img src="foto2.jpg" alt="Esterno Cascina" class="cascina-img">
+                <img src="foto3.jpg" alt="Spazi della Cascina" class="cascina-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER CON FOTO 3 DI SFONDO -->
+    <section class="section-banner-bg3">
+        <div class="banner-overlay"></div>
+        <div class="banner-content-relative">
+            <h2>Libertà e Trattamento Familiare</h2>
+            <p>I nostri ospiti godono di ampie zone d'ombra, movimento quotidiano e attenzioni continue per tutta la durata del soggiorno.</p>
+        </div>
+    </section>
+
+    <!-- ARGOMENTI / SERVIZI (FOTO 1, FOTO 4, FOTO 6) -->
+    <section class="content-section" id="servizi">
+        <h2 class="section-title">Cosa Facciamo Per Loro</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('foto1.jpg');"></div>
+                <div class="card-body">
+                    <h3>Pensione & Soggiorno</h3>
+                    <p>Ospitalità diurna e pernottamenti in ambienti protetti, puliti, isolati termicamente e su misura per ogni esigenza.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('foto4.jpg');"></div>
+                <div class="card-body">
+                    <h3>Sgambamento & Attività</h3>
+                    <p>Uscite frequenti nei nostri 1000 mq di verde per correre, socializzare o semplicemente rilassarsi all'aria aperta.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background-image: url('foto6.jpg');"></div>
+                <div class="card-body">
+                    <h3>Cura & Attenzioni H24</h3>
+                    <p>Gestione personalizzata della pappa, somministrazione di eventuali terapie e presenza costante per un soggiorno sereno.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE LE REGOLE DI MIMÌ -->
+    <section class="rules-section" id="regole">
+        <h2 class="section-title" style="margin-bottom: 1rem;">Le Regole di Mimì</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto;">Per garantire la salute, la sicurezza e la serenità di tutti i nostri ospiti, chiediamo di rispettare poche semplici indicazioni:</p>
+        
+        <div class="rules-grid">
+            <div class="rule-card">
+                <h4>💉 Libretto Sanitario</h4>
+                <p>È obbligatorio presentare il libretto sanitario in regola con le vaccinazioni di routine e l'iscrizione all'anagrafe canina (Microchip).</p>
+            </div>
+            <div class="rule-card">
+                <h4>🪳 Trattamento Antipulci</h4>
+                <p>Tutti gli ospiti devono essere coperti da trattamento antiparassitario ed esaustivo prima dell'ingresso in struttura.</p>
+            </div>
+            <div class="rule-card">
+                <h4>🥩 Alimentazione Bit-Custom</h4>
+                <p>Consigliiamo di portare il cibo abituale del cane per evitare improvvisi cambi di dieta o disturbi intestinali durante il soggiorno.</p>
+            </div>
+            <div class="rule-card">
+                <h4>🤝 Inserimento & Socializzazione</h4>
+                <p>Valutiamo preventivamente il carattere del cane con una breve visita conoscitiva prima del primo soggiorno lungo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM DI PRENOTAZIONE -->
+    <section class="booking-container" id="prenota">
+        <div class="booking-overlay"></div>
+        <div class="booking-form">
+            <h2>Manda un Messaggio a Mimì</h2>
+            <p>Compila il modulo per verificare la disponibilità per il tuo cane!</p>
+            <form>
+                <div class="form-group">
+                    <label>Il tuo Nome</label>
+                    <input type="text" placeholder="Es. Roberto" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefono / WhatsApp</label>
+                    <input type="tel" placeholder="Es. 333 1234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Nome del Cane e Razza</label>
+                    <input type="text" placeholder="Es. Otto - Pitbull / Mix" required>
+                </div>
+                <div class="form-group">
+                    <label>Periodo Richiesto</label>
+                    <input type="text" placeholder="Es. Dal 15 al 22 Agosto">
+                </div>
+                <div class="form-group">
+                    <label>Richieste o Note Particolari</label>
+                    <textarea rows="3" placeholder="Abitudini alimentari, carattere, farmaci..."></textarea>
+                </div>
+                <button type="submit" class="btn-action btn-submit">Invia Richiesta di Prenotazione</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 La Casa di Mimì - Pensione per Cani | Dove la coda scodinzola sempre!</p>
+    </footer>
+
+</body>
+</html>
